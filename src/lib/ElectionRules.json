@@ -1,0 +1,37 @@
+{
+  "default": {
+    "ageRequired": 18,
+    "citizenshipRequired": true,
+    "residencyDays": 30
+  },
+  "states": {
+    "CA": {
+      "name": "California",
+      "sameDayRegistration": true,
+      "earlyVoting": true,
+      "mailInVoting": "universal",
+      "idRequirement": "none"
+    },
+    "TX": {
+      "name": "Texas",
+      "sameDayRegistration": false,
+      "earlyVoting": true,
+      "mailInVoting": "excuse_required",
+      "idRequirement": "photo_id",
+      "registrationDeadlineDays": 30
+    },
+    "NY": {
+      "name": "New York",
+      "sameDayRegistration": false,
+      "earlyVoting": true,
+      "mailInVoting": "excuse_required",
+      "idRequirement": "none",
+      "registrationDeadlineDays": 10
+    }
+  },
+  "zipMap": {
+    "90210": "CA",
+    "73301": "TX",
+    "10001": "NY"
+  }
+}
