@@ -5,33 +5,23 @@
     "residencyDays": 30
   },
   "states": {
-    "CA": {
-      "name": "California",
-      "sameDayRegistration": true,
-      "earlyVoting": true,
-      "mailInVoting": "universal",
-      "idRequirement": "none"
-    },
-    "TX": {
-      "name": "Texas",
-      "sameDayRegistration": false,
-      "earlyVoting": true,
-      "mailInVoting": "excuse_required",
-      "idRequirement": "photo_id",
-      "registrationDeadlineDays": 30
-    },
-    "NY": {
-      "name": "New York",
-      "sameDayRegistration": false,
-      "earlyVoting": true,
-      "mailInVoting": "excuse_required",
-      "idRequirement": "none",
-      "registrationDeadlineDays": 10
-    }
+    "MH": { "name": "Maharashtra" },
+    "DL": { "name": "Delhi NCR" },
+    "UP": { "name": "Uttar Pradesh" },
+    "KA": { "name": "Karnataka" },
+    "WB": { "name": "West Bengal" },
+    "TS": { "name": "Telangana" },
+    "TN": { "name": "Tamil Nadu" },
+    "GJ": { "name": "Gujarat" }
   },
-  "zipMap": {
-    "90210": "CA",
-    "73301": "TX",
-    "10001": "NY"
+  "pinMap": {
+    "400001": "MH",
+    "110001": "DL",
+    "226001": "UP",
+    "560001": "KA",
+    "700001": "WB",
+    "500001": "TS",
+    "600001": "TN",
+    "380001": "GJ"
   }
 }

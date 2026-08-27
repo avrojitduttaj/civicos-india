@@ -3,6 +3,7 @@ export const mockCivicData = {
     {
       type: "Lok Sabha",
       office: "Member of Parliament",
+      geminiSummary: "Understand in 30 Seconds: Rajesh Sharma focuses on digital infrastructure and jobs. Anita Desai focuses on rural distress and healthcare. Meera Reddy focuses on clean energy and urban mobility.",
       candidates: [
         { 
           name: "Rajesh Sharma", 
@@ -23,32 +24,16 @@ export const mockCivicData = {
           criminalCases: "0",
           summary: "Focuses on rural distress, NYAY scheme, and healthcare accessibility.", 
           color: "bg-blue-600" 
-        }
-      ]
-    },
-    {
-      type: "Vidhan Sabha",
-      office: "Member of Legislative Assembly",
-      candidates: [
-        { 
-          name: "Vikram Singh", 
-          party: "Regional Party (XYZ)", 
-          education: "LLB",
-          profession: "Lawyer",
-          assets: "₹12.3 Cr",
-          criminalCases: "2 (Pending inquiry)",
-          summary: "Incumbent. Promised to improve local road networks and city water supply.", 
-          color: "bg-green-600" 
         },
         { 
-          name: "Priya Patel", 
-          party: "Aam Aadmi Party (AAP)", 
-          education: "MBA",
-          profession: "Entrepreneur",
-          assets: "₹1.8 Cr",
-          criminalCases: "0",
-          summary: "Challenger. Focuses on free electricity subsidies, mohalla clinics, and school reform.", 
-          color: "bg-yellow-500" 
+          name: "Meera Reddy", 
+          party: "Independent", 
+          education: "MSc Environmental Science",
+          profession: "Activist",
+          assets: "₹85 Lakhs",
+          criminalCases: "1 (Protest related)",
+          summary: "Focuses on clean energy, sustainable urban mobility, and lake rejuvenation.", 
+          color: "bg-purple-500" 
         }
       ]
     }

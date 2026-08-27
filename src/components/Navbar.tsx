@@ -23,6 +23,12 @@ export default function Navbar() {
     { code: "bn", label: "বাংলা" },
     { code: "ta", label: "தமிழ்" },
     { code: "te", label: "తెలుగు" },
+    { code: "kn", label: "ಕನ್ನಡ" },
+    { code: "gu", label: "ગુજરાતી" },
+    { code: "ml", label: "മലയാളം" },
+    { code: "pa", label: "ਪੰਜਾਬੀ" },
+    { code: "ur", label: "اردو" },
+    { code: "or", label: "ଓଡ଼ିଆ" },
   ];
 
   return (
@@ -30,7 +36,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-orange via-white to-brand-green border border-border flex items-center justify-center shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-linear-to-br from-brand-orange via-white to-brand-green border border-border flex items-center justify-center shadow-sm">
             <div className="w-3 h-3 bg-brand-black rounded-full" />
           </div>
           <span className="font-heading font-black text-xl tracking-tight text-foreground group-hover:opacity-80 transition-opacity">

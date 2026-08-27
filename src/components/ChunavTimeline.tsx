@@ -3,19 +3,24 @@
 import { useState } from "react";
 import { Calendar, CalendarPlus, CheckCircle2 } from "lucide-react";
 import { mockTimeline } from "@/services/mockData";
+import { useTranslation } from "@/hooks/useTranslation";
+import { addEventToCalendar } from "@/services/calendar";
 
-export default function DemocracyTimeline({ onCalendarAdd }: { onCalendarAdd?: () => void }) {
+export default function ChunavTimeline({ onCalendarAdd }: { onCalendarAdd?: () => void }) {
+  const { t } = useTranslation();
   const [added, setAdded] = useState<Record<number, boolean>>({});
 
-  const handleAdd = (id: number) => {
-    setAdded(prev => ({ ...prev, [id]: true }));
+  const handleAdd = async (item: any) => {
+    setAdded(prev => ({ ...prev, [item.id]: true }));
+    // Simulate API Call to Calendar
+    await addEventToCalendar(item.title, item.date);
     if (onCalendarAdd) onCalendarAdd();
   };
 
   return (
     <div className="bg-surface rounded-3xl p-6 md:p-8 shadow-sm border border-border">
       <h2 className="text-2xl font-heading font-bold mb-6 flex items-center gap-2">
-        <Calendar className="text-brand-orange" /> Democracy Timeline
+        <Calendar className="text-brand-orange" /> {t("Chunav Timeline")}
       </h2>
 
       <div className="relative border-l-2 border-border ml-3 space-y-8">
@@ -27,18 +32,18 @@ export default function DemocracyTimeline({ onCalendarAdd }: { onCalendarAdd?: (
             
             <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${item.isPast ? 'opacity-60' : ''}`}>
               <div>
-                <h3 className={`font-bold ${item.isPast ? 'text-foreground/70 line-through' : 'text-foreground'}`}>{item.title}</h3>
+                <h3 className={`font-bold ${item.isPast ? 'text-foreground/70 line-through' : 'text-foreground'}`}>{t(item.title)}</h3>
                 <p className="text-sm text-foreground/60 font-medium">{new Date(item.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</p>
               </div>
               
               {!item.isPast && !added[item.id] && (
-                <button onClick={() => handleAdd(item.id)} className="flex items-center justify-center gap-1 text-xs font-bold px-3 py-2 bg-background hover:bg-surface-hover border border-border rounded-lg transition-colors text-foreground">
-                  <CalendarPlus className="w-3 h-3" /> Add to Calendar
+                <button onClick={() => handleAdd(item)} className="flex items-center justify-center gap-1 text-xs font-bold px-3 py-2 bg-background hover:bg-surface-hover border border-border rounded-lg transition-colors text-foreground">
+                  <CalendarPlus className="w-3 h-3" /> {t("Add to Calendar")}
                 </button>
               )}
               {added[item.id] && (
                 <span className="flex items-center justify-center gap-1 text-xs font-bold px-3 py-2 text-brand-green bg-brand-green/10 rounded-lg">
-                  <CheckCircle2 className="w-3 h-3" /> Added
+                  <CheckCircle2 className="w-3 h-3" /> {t("Added")}
                 </span>
               )}
             </div>

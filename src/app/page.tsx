@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, MapPin, Bot, LayoutDashboard, Accessibility } from "lucide-react";
+import { ArrowRight, ShieldCheck, MapPin, Bot, LayoutDashboard, Accessibility, Globe, Fingerprint, Lock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 
 export default function LandingPage() {
@@ -27,19 +27,30 @@ export default function LandingPage() {
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange text-sm font-bold mb-6 border border-brand-orange/20">
                 <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
-                The Future of Civic Tech
+                The Future of Digital Democracy
               </div>
               <h1 className="text-5xl md:text-7xl font-heading font-black tracking-tight mb-6">
                 Go from <span className="text-foreground/50">Confused Citizen</span> to <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-orange to-brand-green">Ready Voter</span> in Minutes.
               </h1>
               <p className="text-xl text-foreground/70 mb-10 max-w-2xl mx-auto">
-                CivicOS unifies eligibility, hyperlocal ballot insights, and travel logistics into a single intelligent engine. Secure, fast, and built for everyone.
+                Check EPIC readiness, find polling booths, compare candidates, get reminders, and become vote-ready in under 3 minutes.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link href="/dashboard" className="w-full sm:w-auto px-8 py-4 bg-brand-orange hover:bg-brand-orange/90 text-white rounded-2xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl shadow-brand-orange/20">
-                  Enter Command Center <ArrowRight className="w-5 h-5" />
+                  Check Readiness <ArrowRight className="w-5 h-5" />
                 </Link>
+                <button className="w-full sm:w-auto px-8 py-4 bg-surface hover:bg-surface-hover text-foreground border border-border rounded-2xl font-bold transition-transform active:scale-95">
+                  View Demo
+                </button>
+              </div>
+
+              {/* Trust Badges */}
+              <div className="mt-12 flex flex-wrap justify-center gap-6 text-sm font-bold text-foreground/60">
+                <div className="flex items-center gap-2"><Lock className="w-4 h-4 text-brand-orange" /> Privacy First</div>
+                <div className="flex items-center gap-2"><Globe className="w-4 h-4 text-brand-green" /> Multilingual by Default</div>
+                <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-brand-saffron" /> India Scale Ready</div>
+                <div className="flex items-center gap-2"><Accessibility className="w-4 h-4 text-brand-orange" /> Accessibility Enabled</div>
               </div>
             </motion.div>
 
@@ -99,28 +110,28 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-heading font-black mb-12 text-center">Engineered for Democracy</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="md:col-span-2 bg-background p-8 rounded-3xl border border-border shadow-sm">
-                <ShieldCheck className="w-10 h-10 text-brand-orange mb-4" />
-                <h3 className="text-2xl font-bold mb-2">Zero-Knowledge Security</h3>
-                <p className="text-foreground/70">Your data stays on your device. We verify your eligibility securely without ever storing your Personally Identifiable Information (PII) on our servers.</p>
+              <div className="md:col-span-2 bg-background p-8 rounded-3xl border border-border shadow-sm hover:shadow-lg transition-shadow">
+                <Fingerprint className="w-10 h-10 text-brand-orange mb-4" />
+                <h3 className="text-2xl font-bold mb-2">Aadhaar-Grade Security</h3>
+                <p className="text-foreground/70">Your data stays on your device. We verify your EPIC eligibility securely without ever storing your Personally Identifiable Information (PII) on our servers.</p>
               </div>
               
-              <div className="bg-background p-8 rounded-3xl border border-border shadow-sm">
+              <div className="bg-background p-8 rounded-3xl border border-border shadow-sm hover:shadow-lg transition-shadow">
                 <Bot className="w-10 h-10 text-brand-green mb-4" />
                 <h3 className="text-2xl font-bold mb-2">CiviBot AI</h3>
-                <p className="text-foreground/70">Confused about a proposition? Our Gemini-powered AI explains complex measures in simple terms.</p>
+                <p className="text-foreground/70">Confused about a candidate's affidavit? Our Gemini-powered AI explains complex measures in simple terms.</p>
               </div>
 
-              <div className="bg-background p-8 rounded-3xl border border-border shadow-sm">
+              <div className="bg-background p-8 rounded-3xl border border-border shadow-sm hover:shadow-lg transition-shadow">
                 <LayoutDashboard className="w-10 h-10 text-brand-saffron mb-4" />
-                <h3 className="text-2xl font-bold mb-2">Hyperlocal Ballots</h3>
-                <p className="text-foreground/70">Using the Google Civic API, we generate an exact replica of your local ballot.</p>
+                <h3 className="text-2xl font-bold mb-2">Candidate Lens</h3>
+                <p className="text-foreground/70">We summarize candidate affidavits, criminal records, and key issues using AI.</p>
               </div>
 
-              <div className="md:col-span-2 bg-background p-8 rounded-3xl border border-border shadow-sm overflow-hidden relative">
+              <div className="md:col-span-2 bg-background p-8 rounded-3xl border border-border shadow-sm overflow-hidden relative hover:shadow-lg transition-shadow">
                 <MapPin className="w-10 h-10 text-brand-orange mb-4 relative z-10" />
-                <h3 className="text-2xl font-bold mb-2 relative z-10">Intelligent Logistics</h3>
-                <p className="text-foreground/70 relative z-10 max-w-md">We map the fastest route to your polling station and provide hyperlocal alerts for traffic delays or long queues.</p>
+                <h3 className="text-2xl font-bold mb-2 relative z-10">Intelligent Logistics (Booth Seva)</h3>
+                <p className="text-foreground/70 relative z-10 max-w-md">We map the fastest route to your polling booth and provide hyperlocal alerts for traffic delays or long queues.</p>
                 <div className="absolute right-0 bottom-0 opacity-10 transform translate-x-1/4 translate-y-1/4">
                   <MapPin className="w-64 h-64" />
                 </div>
@@ -130,17 +141,17 @@ export default function LandingPage() {
         </section>
 
         {/* ACCESSIBILITY TRUST SECTION */}
-        <section className="py-24 px-4">
-          <div className="max-w-4xl mx-auto text-center">
+        <section className="py-24 px-4 text-center">
+          <div className="max-w-4xl mx-auto">
             <div className="w-16 h-16 bg-brand-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Accessibility className="w-8 h-8 text-brand-green" />
+              <Globe className="w-8 h-8 text-brand-green" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-heading font-black mb-6">Built for Every Citizen</h2>
-            <p className="text-xl text-foreground/70 mb-8">
-              Voting should be accessible to all. CivicOS includes built-in high-contrast themes, dyslexia-friendly fonts, and keyboard navigation support out of the box. 
+            <h2 className="text-3xl md:text-4xl font-heading font-black mb-6">Built for Every Citizen of Bharat</h2>
+            <p className="text-xl text-foreground/70 mb-8 max-w-2xl mx-auto">
+              Available in 12+ Indian languages. CivicOS includes built-in high-contrast themes, dyslexia-friendly fonts, and keyboard navigation support out of the box. 
             </p>
-            <Link href="/dashboard" className="inline-flex items-center gap-2 font-bold text-brand-orange hover:text-brand-orange/80 transition-colors">
-              Experience the platform <ArrowRight className="w-4 h-4" />
+            <Link href="/dashboard" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground hover:bg-foreground/90 text-background rounded-2xl font-bold transition-transform active:scale-95 shadow-xl">
+              Experience the platform <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         </section>
@@ -151,10 +162,11 @@ export default function LandingPage() {
           <div className="w-6 h-6 rounded-md bg-gradient-to-br from-brand-orange via-white to-brand-green border border-border flex items-center justify-center">
             <div className="w-2 h-2 bg-brand-black rounded-full" />
           </div>
-          <span className="font-heading font-black text-lg">CivicOS</span>
+          <span className="font-heading font-black text-lg">CivicOS India</span>
         </div>
         <p className="text-sm text-foreground/50">Built for the Google Antigravity Hackathon.</p>
       </footer>
     </div>
   );
 }
+
